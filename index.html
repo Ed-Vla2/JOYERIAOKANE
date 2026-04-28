@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyería Okane | Plata 950 & Relojes de Lujo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-sec: #111111;
+            --bg-card: #1a1510;
+            --bg-input: #1a1a1a;
+            
+            --color-gold: #C9A84C;
+            --color-gold-light: #E8D08A;
+            --color-silver: #C0C0C0;
+            --color-silver-light: #E8E8E8;
+            
+            --text-main: #F5F0E8;
+            --text-sec: #9A8F7E;
+            
+            --border-gold: rgba(201, 168, 76, 0.3);
+            --accent-gold: rgba(201, 168, 76, 0.08);
+            
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            background-color: var(--bg-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-serif);
+            font-weight: 500;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 3px; }
+
+        /* Typography */
+        .title { color: var(--color-gold); font-size: 2.5rem; text-align: center; margin-bottom: 2rem; position: relative; }
+        .title::after {
+            content: ''; display: block; width: 50px; height: 1px; background: var(--color-gold);
+            margin: 1rem auto 0;
+        }
+        
+        .separator { width: 100%; height: 1px; background: rgba(201,168,76,0.4); margin: 3rem 0; }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--color-gold);
+            color: #000;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover:not(:disabled) {
+            background-color: var(--color-gold-light);
+            box-shadow: 0 0 15px rgba(201,168,76,0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-gold);
+            border: 1px solid var(--color-gold);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background-color: var(--color-gold);
+            color: #000;
+        }
+        
+        .btn:disabled {
+            background: #333; color: #666; cursor: not-allowed; border-color: #333;
+        }
+
+        /* Inputs */
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-gold);
+            border-radius: 2px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            transition: var(--transition);
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--color-gold);
+            box-shadow: 0 0 5px rgba(201,168,76,0.2);
+        }
+
+        /* Nav */
+        header {
+            background-color: #0d0d0d;
+            border-bottom: 1px solid var(--color-gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo { cursor: pointer; width: 140px; }
+
+        nav ul { list-style: none; display: flex; gap: 2rem; align-items: center; }
+        nav a {
+            text-decoration: none; color: var(--text-main); font-weight: 400; font-size: 0.95rem;
+            transition: var(--transition); cursor: pointer; letter-spacing: 1px;
+        }
+        nav a:hover { color: var(--color-gold); }
+
+        /* Views */
+        .view { display: none; min-height: calc(100vh - 150px); animation: fadeIn 0.4s ease; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Hero */
+        .hero {
+            background-color: var(--bg-main);
+            background-image: radial-gradient(circle, rgba(201,168,76,0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            padding: 6rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .hero-logo-container { width: 400px; max-width: 90%; margin: 0 auto 2rem auto; }
+
+        .tagline-container {
+            display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem;
+        }
+        .tagline-line { width: 60px; height: 1px; background: var(--color-gold); }
+        .tagline { font-family: var(--font-serif); font-size: 2rem; color: var(--color-gold); font-style: italic; }
+
+        .hero p { font-size: 1.1rem; color: var(--text-sec); max-width: 600px; margin: 0 auto 3rem auto; }
+
+        /* Sections padding */
+        .section-pad { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-alt { background-color: var(--bg-sec); }
+
+        /* Categories (Landing) */
+        .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; }
+        .cat-card {
+            background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 8px;
+            padding: 2rem 1rem; text-align: center; cursor: pointer; transition: var(--transition);
+        }
+        .cat-card:hover { box-shadow: 0 0 20px rgba(201,168,76,0.2); transform: translateY(-5px); }
+        .cat-card svg { width: 40px; height: 40px; fill: var(--color-gold); margin-bottom: 1rem; }
+        .cat-card h3 { font-family: var(--font-sans); font-size: 1rem; letter-spacing: 1px; }
+
+        /* Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        
+        .product-card {
+            background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 8px;
+            overflow: hidden; transition: var(--transition); cursor: pointer; position: relative;
+        }
+        .product-card:hover { box-shadow: 0 0 20px rgba(201,168,76,0.2); transform: translateY(-3px); }
+        
+        .product-img-ph {
+            width: 100%; height: 260px; background: #141414; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; border-bottom: 1px solid var(--border-gold);
+            color: var(--color-gold);
+        }
+        .product-img-ph svg { width: 50px; height: 50px; fill: var(--color-gold); opacity: 0.5; margin-bottom: 1rem; }
+        
+        .product-info { padding: 1.5rem; text-align: center; }
+        .product-name { font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--text-main); }
+        .product-price { color: var(--color-gold); font-weight: 600; font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .product-meta { font-size: 0.85rem; color: var(--text-sec); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .badge {
+            position: absolute; top: 10px; right: 10px; background: var(--color-gold); color: #000;
+            padding: 0.3rem 0.6rem; font-size: 0.7rem; font-weight: 600; border-radius: 2px; text-transform: uppercase;
+        }
+        .badge.out-of-stock { background: #8a1a1a; color: #fff; }
+        .badge.vip { background: var(--color-gold); color: #000; display: inline-block; position: static; margin-left: 10px; }
+
+        /* Why Okane */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; text-align: center; }
+        .feature-icon { width: 60px; height: 60px; border: 1px solid var(--color-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem; color: var(--color-gold); }
+
+        /* Filters */
+        .filters-bar { background: var(--bg-card); border: 1px solid var(--border-gold); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+        .filters-bar input, .filters-bar select { margin-bottom: 0; width: auto; flex: 1; min-width: 150px; }
+        .checkbox-group { display: flex; align-items: center; gap: 0.5rem; color: var(--text-sec); }
+        .checkbox-group input { width: auto; margin: 0; }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000; opacity: 0; pointer-events: none; transition: var(--transition);
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        
+        .modal-content {
+            background: var(--bg-sec); border: 1px solid var(--color-gold); border-radius: 4px;
+            padding: 2.5rem; width: 90%; max-width: 500px; position: relative;
+            transform: translateY(20px); transition: var(--transition); box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            max-height: 90vh; overflow-y: auto;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        
+        .modal-close { position: absolute; top: 15px; right: 20px; cursor: pointer; font-size: 2rem; color: var(--text-sec); line-height: 1; }
+        .modal-close:hover { color: var(--color-gold); }
+
+        /* Modal Product Detail */
+        .pd-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        @media (max-width: 768px) { .pd-layout { grid-template-columns: 1fr; } }
+        
+        .pd-info h2 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--color-gold); }
+        .pd-price { font-size: 2rem; font-weight: 300; margin-bottom: 1rem; }
+        .pd-desc { color: var(--text-sec); margin-bottom: 1.5rem; font-size: 0.95rem; }
+        
+        .calc-box { background: var(--bg-card); border: 1px solid var(--border-gold); padding: 1.5rem; border-radius: 4px; margin-bottom: 1.5rem; }
+        .calc-box h4 { margin-bottom: 1rem; color: var(--color-gold-light); }
+        .calc-result { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-gold); font-size: 0.9rem; color: var(--color-silver-light); }
+
+        /* Auth Tabs */
+        .auth-tabs { display: flex; margin-bottom: 2rem; border-bottom: 1px solid var(--border-gold); }
+        .auth-tab { flex: 1; text-align: center; padding: 1rem; cursor: pointer; font-family: var(--font-serif); font-size: 1.2rem; transition: var(--transition); color: var(--text-sec); }
+        .auth-tab.active { color: var(--color-gold); border-bottom: 2px solid var(--color-gold); }
+
+        /* Panels (User / Admin) */
+        .panel-layout { display: grid; grid-template-columns: 250px 1fr; gap: 2rem; }
+        @media (max-width: 768px) { .panel-layout { grid-template-columns: 1fr; } }
+        
+        .panel-menu { background: var(--bg-card); border: 1px solid var(--border-gold); border-radius: 4px; padding: 1rem 0; align-self: start; }
+        .panel-menu a { display: block; padding: 1rem 1.5rem; color: var(--text-sec); text-decoration: none; border-left: 3px solid transparent; transition: var(--transition); cursor: pointer; font-size: 0.95rem; }
+        .panel-menu a:hover, .panel-menu a.active { color: var(--color-gold); border-left-color: var(--color-gold); background: var(--accent-gold); }
+        
+        .panel-content { background: var(--bg-sec); border: 1px solid var(--border-gold); border-radius: 4px; padding: 2rem; }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border-gold); }
+        th { color: var(--color-gold); font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; }
+        tr:hover { background: var(--accent-gold); }
+
+        /* Tickets/Coupons */
+        .coupon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .coupon-card { border: 2px dashed var(--color-gold); background: var(--bg-card); padding: 1.5rem; text-align: center; border-radius: 8px; position: relative; }
+        .coupon-card::before, .coupon-card::after { content: ''; position: absolute; top: 50%; width: 20px; height: 20px; background: var(--bg-sec); border-radius: 50%; transform: translateY(-50%); }
+        .coupon-card::before { left: -10px; border-right: 2px dashed var(--color-gold); }
+        .coupon-card::after { right: -10px; border-left: 2px dashed var(--color-gold); }
+        
+        /* Status Colors */
+        .status-Pendiente { color: var(--color-gold); }
+        .status-En-fabricación { color: #8ab4f8; }
+        .status-Listo { color: #81c995; }
+        .status-Entregado { color: var(--color-silver); }
+
+        /* Toast */
+        .toast { position: fixed; bottom: 20px; right: 20px; background: var(--color-gold); color: #000; padding: 1rem 2rem; border-radius: 2px; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.5); z-index: 2000; transform: translateY(100px); opacity: 0; transition: var(--transition); }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* Reviews */
+        .stars { color: var(--color-gold); font-size: 1.2rem; letter-spacing: 2px; cursor: pointer; }
+        .review-item { border-bottom: 1px solid rgba(201,168,76,0.2); padding: 1rem 0; }
+
+        /* Footer */
+        footer { background: #050505; border-top: 1px solid var(--color-gold); padding: 4rem 2rem 2rem; text-align: center; }
+        .footer-links { margin: 2rem 0; color: var(--text-sec); font-size: 0.9rem; }
+        .footer-links p { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <!-- SVG Templates definitions -->
+    <svg style="display:none;">
+        <defs>
+            <g id="icon-anillos">
+                <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+                <polygon points="12,2 15,6 9,6" fill="currentColor"/>
+            </g>
+            <g id="icon-collares">
+                <path d="M6,6 Q12,20 18,6" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="14" r="3" fill="currentColor"/>
+            </g>
+            <g id="icon-brazaletes">
+                <ellipse cx="12" cy="12" rx="10" ry="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            </g>
+            <g id="icon-aretes">
+                <circle cx="8" cy="8" r="2" fill="currentColor"/>
+                <circle cx="16" cy="8" r="2" fill="currentColor"/>
+                <path d="M8,10 L8,18 M16,10 L16,18" stroke="currentColor" stroke-width="2"/>
+            </g>
+            <g id="icon-relojes">
+                <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M12,12 L12,8 M12,12 L15,12" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M9,5 L9,2 M15,5 L15,2 M9,19 L9,22 M15,19 L15,22" stroke="currentColor" stroke-width="2"/>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-logo" onclick="navigate('landing')">
+            <!-- Mini Logo SVG -->
+            <svg viewBox="0 0 200 80" width="100%" height="50">
+                <line x1="20" y1="20" x2="60" y2="20" stroke="#C9A84C" stroke-width="1"/>
+                <line x1="140" y1="20" x2="180" y2="20" stroke="#C9A84C" stroke-width="1"/>
+                <text x="100" y="24" fill="#C9A84C" font-family="'Cormorant Garamond', serif" font-size="12" text-anchor="middle" letter-spacing="3">JOYERÍA</text>
+                <text x="15" y="45" fill="#C9A84C" font-size="14" text-anchor="middle">✦</text>
+                <text x="185" y="45" fill="#C9A84C" font-size="14" text-anchor="middle">✦</text>
+                <path d="M50 40 Q40 25 30 40 Q40 50 50 40" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+                <path d="M150 40 Q160 25 170 40 Q160 50 150 40" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+                <polygon points="100,30 110,40 100,55 90,40" fill="#E8E8E8"/>
+                <text x="100" y="65" fill="#C0C0C0" font-family="'Cormorant Garamond', serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="4">OKANE</text>
+            </svg>
+        </div>
+        <nav>
+            <ul id="nav-links"></ul>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        
+        <!-- View: Landing -->
+        <section id="view-landing" class="view active">
+            <div class="hero">
+                <div class="hero-logo-container">
+                    <!-- Big Logo SVG -->
+                    <svg viewBox="0 0 300 100" width="100%" height="100%">
+                        <line x1="40" y1="20" x2="100" y2="20" stroke="#C9A84C" stroke-width="1"/>
+                        <line x1="200" y1="20" x2="260" y2="20" stroke="#C9A84C" stroke-width="1"/>
+                        <text x="150" y="24" fill="#C9A84C" font-family="'Cormorant Garamond', serif" font-size="16" text-anchor="middle" letter-spacing="5">JOYERÍA</text>
+                        <text x="25" y="45" fill="#C9A84C" font-size="18" text-anchor="middle">✦</text>
+                        <text x="275" y="45" fill="#C9A84C" font-size="18" text-anchor="middle">✦</text>
+                        <path d="M100 40 Q80 20 60 40 Q80 55 100 40" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+                        <circle cx="85" cy="35" r="1.5" fill="#C9A84C"/>
+                        <path d="M200 40 Q220 20 240 40 Q220 55 200 40" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+                        <circle cx="215" cy="35" r="1.5" fill="#C9A84C"/>
+                        <polygon points="150,30 165,45 150,65 135,45" fill="#E8E8E8" opacity="0.9"/>
+                        <polygon points="150,30 165,45 150,45" fill="#C0C0C0" opacity="0.8"/>
+                        <text x="150" y="80" fill="#C0C0C0" font-family="'Cormorant Garamond', serif" font-size="34" font-weight="bold" text-anchor="middle" letter-spacing="8">OKANE</text>
+                        <text x="150" y="95" fill="#E8D08A" font-family="'Montserrat', sans-serif" font-size="7" font-weight="500" text-anchor="middle" letter-spacing="4">PLATA 950 & RELOJES DE LUJO</text>
+                    </svg>
+                </div>
+                <div class="tagline-container">
+                    <div class="tagline-line"></div>
+                    <div class="tagline">Elegancia que trasciende el tiempo</div>
+                    <div class="tagline-line"></div>
+                </div>
+                <p>Descubre piezas maestras de la orfebrería. Forjadas en oro 18k y pura plata 950, creadas para brillar por la eternidad.</p>
+                <button class="btn" onclick="navigate('catalog')">Ver Catálogo</button>
+            </div>
+
+            <div class="section-pad">
+                <h2 class="title">Nuestras Categorías</h2>
+                <div class="cat-grid">
+                    <div class="cat-card" onclick="filterCat('anillos')">
+                        <svg viewBox="0 0 24 24"><use href="#icon-anillos"></use></svg>
+                        <h3>ANILLOS</h3>
+                    </div>
+                    <div class="cat-card" onclick="filterCat('collares')">
+                        <svg viewBox="0 0 24 24"><use href="#icon-collares"></use></svg>
+                        <h3>COLLARES</h3>
+                    </div>
+                    <div class="cat-card" onclick="filterCat('cadenas')">
+                        <svg viewBox="0 0 24 24"><use href="#icon-collares"></use></svg>
+                        <h3>CADENAS</h3>
+                    </div>
+                    <div class="cat-card" onclick="filterCat('brazaletes')">
+                        <svg viewBox="0 0 24 24"><use href="#icon-brazaletes"></use></svg>
+                        <h3>BRAZALETES</h3>
+                    </div>
+                    <div class="cat-card" onclick="filterCat('aretes')">
+                        <svg viewBox="0 0 24 24"><use href="#icon-aretes"></use></svg>
+                        <h3>ARETES</h3>
+                    </div>
+                    <div class="cat-card" onclick="filterCat('relojes')">
+                        <svg viewBox="0 0 24 24"><use href="#icon-relojes"></use></svg>
+                        <h3>RELOJES</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-pad section-alt">
+                <h2 class="title">Colección Destacada</h2>
+                <div class="products-grid" id="featured-products"></div>
+            </div>
+
+            <div class="section-pad">
+                <h2 class="title">¿Por qué Okane?</h2>
+                <div class="features-grid">
+                    <div>
+                        <div class="feature-icon">✦</div>
+                        <h3>Plata 950 Pura</h3>
+                        <p style="color:var(--text-sec); margin-top:1rem; font-size:0.9rem;">Aleación de máxima calidad, superior a la plata 925 tradicional, garantizando un brillo inigualable.</p>
+                    </div>
+                    <div>
+                        <div class="feature-icon">⚒</div>
+                        <h3>Diseño Artesanal</h3>
+                        <p style="color:var(--text-sec); margin-top:1rem; font-size:0.9rem;">Cada pieza personalizable es trabajada a mano por nuestros maestros joyeros a su medida exacta.</p>
+                    </div>
+                    <div>
+                        <div class="feature-icon">♚</div>
+                        <h3>Garantía de Calidad</h3>
+                        <p style="color:var(--text-sec); margin-top:1rem; font-size:0.9rem;">Certificado de autenticidad en cada joya, respaldando los metales y piedras preciosas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Catalog -->
+        <section id="view-catalog" class="view section-pad">
+            <h2 class="title">Catálogo Exclusivo</h2>
+            
+            <div class="filters-bar">
+                <input type="text" id="filter-search" placeholder="Buscar joya..." oninput="applyFilters()">
+                <select id="filter-cat" onchange="applyFilters()">
+                    <option value="">Todas las Categorías</option>
+                    <option value="anillos">Anillos</option>
+                    <option value="cadenas">Cadenas</option>
+                    <option value="collares">Collares</option>
+                    <option value="brazaletes">Brazaletes</option>
+                    <option value="aretes">Aretes</option>
+                    <option value="relojes">Relojes</option>
+                </select>
+                <select id="filter-mat" onchange="applyFilters()">
+                    <option value="">Todos los Materiales</option>
+                    <option value="oro">Oro 18k</option>
+                    <option value="plata">Plata 950</option>
+                </select>
+                <select id="filter-price" onchange="applyFilters()">
+                    <option value="">Cualquier Precio</option>
+                    <option value="0-100">Hasta $100</option>
+                    <option value="100-300">$100 - $300</option>
+                    <option value="300+">Más de $300</option>
+                </select>
+                <label class="checkbox-group">
+                    <input type="checkbox" id="filter-cust" onchange="applyFilters()">
+                    Solo personalizables
+                </label>
+            </div>
+
+            <div class="products-grid" id="catalog-products"></div>
+        </section>
+
+        <!-- View: User Panel -->
+        <section id="view-user-panel" class="view section-pad">
+            <h2 class="title">Mi Cuenta</h2>
+            <div class="panel-layout">
+                <div class="panel-menu">
+                    <a class="active" onclick="switchUserTab('reservations')" id="mu-reservations">Mis Reservas</a>
+                    <a onclick="switchUserTab('history')" id="mu-history">Historial de Compras</a>
+                    <a onclick="switchUserTab('coupons')" id="mu-coupons">Mis Cupones</a>
+                    <a onclick="switchUserTab('reviews')" id="mu-reviews">Mis Reseñas</a>
+                </div>
+                <div class="panel-content" id="user-panel-content"></div>
+            </div>
+        </section>
+
+        <!-- View: Admin Panel -->
+        <section id="view-admin-panel" class="view section-pad">
+            <h2 class="title">Panel de Administración</h2>
+            <div class="panel-layout">
+                <div class="panel-menu">
+                    <a class="active" onclick="switchAdminTab('dashboard')" id="ma-dashboard">Dashboard</a>
+                    <a onclick="switchAdminTab('products')" id="ma-products">Productos</a>
+                    <a onclick="switchAdminTab('orders')" id="ma-orders">Pedidos</a>
+                    <a onclick="switchAdminTab('clients')" id="ma-clients">Clientes</a>
+                </div>
+                <div class="panel-content" id="admin-panel-content"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" id="modal-body" onclick="event.stopPropagation()"></div>
+    </div>
+    
+    <div id="toast" class="toast">Mensaje</div>
+
+    <!-- Footer -->
+    <footer>
+        <div style="width: 200px; margin: 0 auto;">
+            <!-- Mini Logo SVG -->
+            <svg viewBox="0 0 200 80" width="100%" height="50">
+                <line x1="20" y1="20" x2="60" y2="20" stroke="#C9A84C" stroke-width="1"/>
+                <line x1="140" y1="20" x2="180" y2="20" stroke="#C9A84C" stroke-width="1"/>
+                <text x="100" y="24" fill="#C9A84C" font-family="'Cormorant Garamond', serif" font-size="12" text-anchor="middle" letter-spacing="3">JOYERÍA</text>
+                <text x="15" y="45" fill="#C9A84C" font-size="14" text-anchor="middle">✦</text>
+                <text x="185" y="45" fill="#C9A84C" font-size="14" text-anchor="middle">✦</text>
+                <path d="M50 40 Q40 25 30 40 Q40 50 50 40" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+                <path d="M150 40 Q160 25 170 40 Q160 50 150 40" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+                <polygon points="100,30 110,40 100,55 90,40" fill="#E8E8E8"/>
+                <text x="100" y="65" fill="#C0C0C0" font-family="'Cormorant Garamond', serif" font-size="28" font-weight="bold" text-anchor="middle" letter-spacing="4">OKANE</text>
+            </svg>
+        </div>
+        <div class="footer-links">
+            <p>Avenida del Lujo 950, Ciudad Metropolitana</p>
+            <p>contacto@okane.com | +1 800 OKANE 950</p>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-sec);">© 2024 Joyería Okane. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Logic -->
+    <script>
+        const INITIAL_PRODUCTS = [
+            { id:1, nombre:"Anillo Solitario Luna", categoria:"anillos", material:"plata", precio:85, peso:4, stock:5, personalizable:true, descripcion:"Diseño minimalista en plata 950, ideal para uso diario." },
+            { id:2, nombre:"Collar Cadena Veneciana", categoria:"cadenas", material:"oro", precio:210, peso:6, stock:8, personalizable:true, descripcion:"Cadena veneciana en oro 18k, acabado brillante." },
+            { id:3, nombre:"Brazalete Trenzado Clásico", categoria:"brazaletes", material:"plata", precio:65, peso:8, stock:12, personalizable:true, descripcion:"Brazalete trenzado artesanal en plata 950." },
+            { id:4, nombre:"Aretes Gota de Perla", categoria:"aretes", material:"oro", precio:175, peso:3, stock:6, personalizable:false, descripcion:"Aretes de gota con perla cultivada en montura de oro." },
+            { id:5, nombre:"Anillo Banda Real", categoria:"anillos", material:"oro", precio:320, peso:10, stock:3, personalizable:true, descripcion:"Banda clásica en oro 18k, símbolo de elegancia atemporal." },
+            { id:6, nombre:"Cadena Figaro Italiana", categoria:"cadenas", material:"plata", precio:95, peso:7, stock:9, personalizable:true, descripcion:"Cadena estilo Fígaro en plata 950, diseño italiano." },
+            { id:7, nombre:"Brazalete Charms Estrellas", categoria:"brazaletes", material:"plata", precio:75, peso:5, stock:15, personalizable:true, descripcion:"Brazalete con charms de estrellas en plata 950." },
+            { id:8, nombre:"Aretes Argolla Minimalista", categoria:"aretes", material:"oro", precio:140, peso:4, stock:7, personalizable:false, descripcion:"Argollas lisas en oro 18k, versátiles y elegantes." },
+            { id:9, nombre:"Reloj Clásico Dorado", categoria:"relojes", material:"oro", precio:850, peso:45, stock:2, personalizable:false, descripcion:"Reloj de pulsera con caja y malla en oro 18k." },
+            { id:10, nombre:"Collar Choker Diamantado", categoria:"collares", material:"plata", precio:120, peso:9, stock:4, personalizable:false, descripcion:"Choker con terminaciones diamantadas en plata 950." }
+        ];
+
+        const TALLAS_ANILLO = [
+            { mm: 14.1, talla: "Talla 3" }, { mm: 14.9, talla: "Talla 4" },
+            { mm: 15.7, talla: "Talla 5" }, { mm: 16.5, talla: "Talla 6" },
+            { mm: 17.3, talla: "Talla 7" }, { mm: 18.2, talla: "Talla 8" },
+            { mm: 19.0, talla: "Talla 9" }, { mm: 19.8, talla: "Talla 10" }
+        ];
+
+        const CUPONES = { "OKANE10": 10, "BIENVENIDA15": 15, "FIEL20": 20 };
+
+        let db = { products: [], users: [], orders: [], reviews: [], currentUser: null };
+        let activeProduct = null;
+        let custData = {};
+
+        function init() {
+            if (!localStorage.getItem('okn_products')) localStorage.setItem('okn_products', JSON.stringify(INITIAL_PRODUCTS));
+            if (!localStorage.getItem('okn_users')) localStorage.setItem('okn_users', JSON.stringify([{ id:1, role:'admin', name:'Administrador', email:'admin@okane.com', password:'okane2024', purchases:0 }]));
+            if (!localStorage.getItem('okn_orders')) localStorage.setItem('okn_orders', '[]');
+            if (!localStorage.getItem('okn_reviews')) localStorage.setItem('okn_reviews', '[]');
+
+            db.products = JSON.parse(localStorage.getItem('okn_products'));
+            db.users = JSON.parse(localStorage.getItem('okn_users'));
+            db.orders = JSON.parse(localStorage.getItem('okn_orders'));
+            db.reviews = JSON.parse(localStorage.getItem('okn_reviews'));
+            
+            const session = sessionStorage.getItem('okn_session');
+            if (session) db.currentUser = JSON.parse(session);
+
+            renderNav();
+            navigate('landing');
+        }
+
+        function saveDB() {
+            localStorage.setItem('okn_products', JSON.stringify(db.products));
+            localStorage.setItem('okn_users', JSON.stringify(db.users));
+            localStorage.setItem('okn_orders', JSON.stringify(db.orders));
+            localStorage.setItem('okn_reviews', JSON.stringify(db.reviews));
+            if(db.currentUser) sessionStorage.setItem('okn_session', JSON.stringify(db.currentUser));
+            else sessionStorage.removeItem('okn_session');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function navigate(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + viewId).classList.add('active');
+            window.scrollTo(0,0);
+            
+            if(viewId === 'landing') renderLanding();
+            if(viewId === 'catalog') applyFilters();
+            if(viewId === 'user-panel') switchUserTab('reservations');
+            if(viewId === 'admin-panel') switchAdminTab('dashboard');
+            renderNav();
+        }
+
+        function renderNav() {
+            const nav = document.getElementById('nav-links');
+            let h = `
+                <li><a onclick="navigate('landing')">INICIO</a></li>
+                <li><a onclick="navigate('catalog')">CATÁLOGO</a></li>
+            `;
+            if (db.currentUser) {
+                if(db.currentUser.role === 'admin') h += `<li><a onclick="navigate('admin-panel')" style="color:var(--color-gold);">PANEL ADMIN</a></li>`;
+                else h += `<li><a onclick="navigate('user-panel')">MI CUENTA</a></li>`;
+                h += `<li><a onclick="logout()">SALIR</a></li>`;
+            } else {
+                h += `<li><a onclick="openAuth()">INGRESAR</a></li>`;
+            }
+            nav.innerHTML = h;
+        }
+
+        // Views Renders
+        function renderLanding() {
+            const c = document.getElementById('featured-products');
+            c.innerHTML = db.products.slice(0,4).map(p => genProductCard(p)).join('');
+        }
+
+        function filterCat(cat) {
+            navigate('catalog');
+            document.getElementById('filter-cat').value = cat;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('filter-search').value.toLowerCase();
+            const cat = document.getElementById('filter-cat').value;
+            const mat = document.getElementById('filter-mat').value;
+            const price = document.getElementById('filter-price').value;
+            const cust = document.getElementById('filter-cust').checked;
+
+            let arr = db.products.filter(p => {
+                let m = p.nombre.toLowerCase().includes(search);
+                if(cat) m = m && p.categoria === cat;
+                if(mat) m = m && p.material === mat;
+                if(price === '0-100') m = m && p.precio <= 100;
+                if(price === '100-300') m = m && p.precio > 100 && p.precio <= 300;
+                if(price === '300+') m = m && p.precio > 300;
+                if(cust) m = m && p.personalizable;
+                return m;
+            });
+
+            document.getElementById('catalog-products').innerHTML = arr.map(p => genProductCard(p)).join('');
+        }
+
+        function getIconForCat(cat) {
+            let id = cat;
+            if(cat === 'anillos' || cat === 'collares' || cat === 'brazaletes' || cat === 'aretes' || cat === 'relojes') id = cat;
+            else if(cat === 'cadenas') id = 'collares';
+            else id = 'anillos';
+            return `<svg viewBox="0 0 24 24"><use href="#icon-${id}"></use></svg>`;
+        }
+
+        function genProductCard(p) {
+            return `
+                <div class="product-card" onclick="openProduct(${p.id})">
+                    ${p.personalizable ? '<span class="badge">Personalizable</span>' : ''}
+                    ${p.stock === 0 ? '<span class="badge out-of-stock" style="right: auto; left: 10px;">Agotado</span>' : ''}
+                    <div class="product-img-ph">
+                        ${getIconForCat(p.categoria)}
+                        <span style="font-family:var(--font-serif); letter-spacing:1px; opacity:0.6">${p.nombre}</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-meta" style="margin-bottom:0.5rem">${p.material} • ${p.peso}g</div>
+                        <h3 class="product-name">${p.nombre}</h3>
+                        <div class="product-price">$${p.precio}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Product Detail
+        function openProduct(id) {
+            activeProduct = db.products.find(x => x.id === id);
+            custData = { qty:1, customWeight: activeProduct.peso, diametro: 17.3 };
+            
+            const p = activeProduct;
+            let isAnillo = p.categoria === 'anillos';
+            let isCadena = p.categoria === 'cadenas';
+            let isBrazalete = p.categoria === 'brazaletes';
+            let canCust = p.personalizable && (isAnillo || isCadena || isBrazalete);
+
+            let custHtml = '';
+            if (canCust) {
+                custHtml = `<div class="calc-box"><h4>Personalización</h4>`;
+                if(isCadena || isBrazalete) {
+                    custHtml += `
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                            <div><label style="font-size:0.85rem; color:var(--text-sec)">Largo (cm)</label><input type="number" min="10" placeholder="Ej. 45"></div>
+                            <div><label style="font-size:0.85rem; color:var(--text-sec)">Ancho (mm)</label><input type="number" min="1" placeholder="Ej. 2"></div>
+                        </div>
+                        <div><label style="font-size:0.85rem; color:var(--text-sec)">Peso deseado (g) - Mínimo ${p.peso}g</label>
+                        <input type="number" id="pd-peso" min="${p.peso}" value="${p.peso}" oninput="calcProduct()"></div>
+                    `;
+                } else if(isAnillo) {
+                    custHtml += `
+                        <div><label style="font-size:0.85rem; color:var(--text-sec)">Diámetro Interior</label>
+                        <select id="pd-diametro" onchange="calcProduct()">
+                            ${TALLAS_ANILLO.map(t => `<option value="${t.mm}" ${t.mm==17.3?'selected':''}>${t.talla} (${t.mm}mm)</option>`).join('')}
+                        </select></div>
+                    `;
+                }
+                custHtml += `<div class="calc-result" id="pd-result"></div></div>`;
+            }
+
+            let revs = db.reviews.filter(r => r.productId === p.id);
+            let revHtml = '';
+            if(revs.length > 0) {
+                let avg = (revs.reduce((a,b)=>a+b.stars,0)/revs.length).toFixed(1);
+                revHtml = `<div style="margin-top:2rem;"><h4>Reseñas (${avg} ★)</h4>`;
+                revs.forEach(r => {
+                    revHtml += `<div class="review-item">
+                        <div style="display:flex; justify-content:space-between">
+                            <strong>${r.userName}</strong><span class="stars">${'★'.repeat(r.stars)}</span>
+                        </div>
+                        <p style="color:var(--text-sec); font-size:0.9rem; margin-top:0.3rem">${r.comment}</p>
+                    </div>`;
+                });
+                revHtml += `</div>`;
+            }
+
+            showModal(`
+                <span class="modal-close" onclick="closeModal()">×</span>
+                <div class="pd-layout">
+                    <div class="product-img-ph" style="height:100%; min-height:300px; border:1px solid var(--border-gold); border-radius:4px;">
+                        ${getIconForCat(p.categoria)}
+                    </div>
+                    <div class="pd-info">
+                        <span style="color:var(--color-gold); font-size:0.8rem; text-transform:uppercase; letter-spacing:2px;">${p.categoria}</span>
+                        <h2>${p.nombre}</h2>
+                        <div style="color:var(--text-sec); margin-bottom:1rem;">${p.material.toUpperCase()} • Base: ${p.peso}g • Stock: ${p.stock}</div>
+                        <div class="pd-price" id="pd-price-display">$${p.precio}</div>
+                        <p class="pd-desc">${p.descripcion}</p>
+                        
+                        ${custHtml}
+
+                        <div style="display:flex; gap:1rem; align-items:flex-end;">
+                            <div style="width:100px;">
+                                <label style="font-size:0.85rem; color:var(--text-sec)">Cantidad</label>
+                                <input type="number" id="pd-qty" min="1" max="${p.stock}" value="1" oninput="calcProduct()">
+                            </div>
+                            <button class="btn" style="flex:1; margin-bottom:1rem;" ${p.stock===0?'disabled':''} onclick="startReservation()">
+                                ${p.stock===0?'AGOTADO':'RESERVAR'}
+                            </button>
+                        </div>
+                        ${revHtml}
+                    </div>
+                </div>
+            `);
+            if(canCust) calcProduct();
+        }
+
+        function calcProduct() {
+            const p = activeProduct;
+            let qty = parseInt(document.getElementById('pd-qty')?.value) || 1;
+            if(qty > p.stock) qty = p.stock;
+            custData.qty = qty;
+
+            let finalPrice = p.precio;
+            let time = "3 a 5 días hábiles";
+
+            let isAnillo = p.categoria === 'anillos';
+            let isCadena = p.categoria === 'cadenas';
+            let isBrazalete = p.categoria === 'brazaletes';
+
+            if(p.personalizable) {
+                if(isCadena) {
+                    let w = parseFloat(document.getElementById('pd-peso')?.value) || p.peso;
+                    custData.customWeight = w;
+                    let extra = Math.max(0, w - p.peso);
+                    finalPrice += extra * (p.material === 'oro' ? 22 : 8);
+                    time = `5 a ${5 + Math.ceil(w/8)} días hábiles`;
+                }
+                else if(isBrazalete) {
+                    let w = parseFloat(document.getElementById('pd-peso')?.value) || p.peso;
+                    custData.customWeight = w;
+                    let extra = Math.max(0, w - p.peso);
+                    finalPrice += extra * (p.material === 'oro' ? 20 : 7);
+                    time = `4 a ${4 + Math.ceil(w/10)} días hábiles`;
+                }
+                else if(isAnillo) {
+                    let d = parseFloat(document.getElementById('pd-diametro')?.value) || 17.3;
+                    custData.diametro = d;
+                    finalPrice += (d > 17 ? (d - 17) * 5 : 0);
+                }
+                
+                let resDiv = document.getElementById('pd-result');
+                if(resDiv) resDiv.innerHTML = `<strong>Tiempo estimado:</strong> ${time}`;
+            }
+
+            custData.unitPrice = finalPrice;
+            document.getElementById('pd-price-display').innerText = `$${(finalPrice * qty).toFixed(2)}`;
+        }
+
+        // Auth
+        function openAuth() {
+            showModal(`
+                <span class="modal-close" onclick="closeModal()">×</span>
+                <div class="auth-tabs">
+                    <div class="auth-tab active" id="tab-log" onclick="switchAuth('log')">INGRESAR</div>
+                    <div class="auth-tab" id="tab-reg" onclick="switchAuth('reg')">REGISTRO</div>
+                </div>
+                <div id="form-log">
+                    <input type="email" id="log-email" placeholder="Correo electrónico" value="admin@okane.com">
+                    <input type="password" id="log-pass" placeholder="Contraseña" value="okane2024">
+                    <button class="btn" style="width:100%" onclick="login()">ENTRAR</button>
+                </div>
+                <div id="form-reg" style="display:none;">
+                    <input type="text" id="reg-name" placeholder="Nombre completo">
+                    <input type="email" id="reg-email" placeholder="Correo electrónico">
+                    <input type="password" id="reg-pass" placeholder="Contraseña">
+                    <input type="text" id="reg-phone" placeholder="Teléfono (opcional)">
+                    <button class="btn" style="width:100%" onclick="register()">CREAR CUENTA</button>
+                </div>
+            `);
+        }
+
+        function switchAuth(t) {
+            document.getElementById('tab-log').classList.remove('active');
+            document.getElementById('tab-reg').classList.remove('active');
+            document.getElementById('form-log').style.display = 'none';
+            document.getElementById('form-reg').style.display = 'none';
+            document.getElementById('tab-'+t).classList.add('active');
+            document.getElementById('form-'+t).style.display = 'block';
+        }
+
+        function login() {
+            let e = document.getElementById('log-email').value;
+            let p = document.getElementById('log-pass').value;
+            let u = db.users.find(x => x.email === e && x.password === p);
+            if(u) {
+                db.currentUser = u; saveDB();
+                closeModal(); showToast('Bienvenido, ' + u.name);
+                if(u.role==='admin') navigate('admin-panel'); else navigate('user-panel');
+            } else showToast('Credenciales incorrectas');
+        }
+
+        function register() {
+            let n = document.getElementById('reg-name').value;
+            let e = document.getElementById('reg-email').value;
+            let p = document.getElementById('reg-pass').value;
+            if(!n || !e || !p) return showToast('Completa los campos obligatorios');
+            if(db.users.find(x => x.email === e)) return showToast('El correo ya existe');
+            
+            let newUser = { id: Date.now(), role:'client', name:n, email:e, password:p, purchases:0 };
+            db.users.push(newUser); db.currentUser = newUser; saveDB();
+            
+            showModal(`
+                <span class="modal-close" onclick="closeModal()">×</span>
+                <h2 style="color:var(--color-gold); text-align:center; margin-bottom:1rem;">¡Bienvenido/a a Okane!</h2>
+                <p style="text-align:center; margin-bottom:2rem;">Como cliente registrado, accedes a promociones exclusivas y cupones de descuento.</p>
+                <button class="btn" style="width:100%" onclick="closeModal(); navigate('catalog')">EXPLORAR CATÁLOGO</button>
+            `);
+            renderNav();
+        }
+
+        function logout() { db.currentUser = null; saveDB(); navigate('landing'); showToast('Sesión finalizada'); }
+
+        // Reservation
+        function startReservation() {
+            if(!db.currentUser) return openAuth();
+            
+            let p = activeProduct;
+            let sub = custData.unitPrice * custData.qty;
+            let vip = db.currentUser.purchases > 2;
+            let descVip = vip ? sub * 0.05 : 0;
+            custData.subtotal = sub;
+            custData.vipDiscount = descVip;
+            custData.couponDiscount = 0;
+
+            renderResModal();
+        }
+
+        function renderResModal() {
+            let sub = custData.subtotal;
+            let descVip = custData.vipDiscount;
+            let descCup = custData.couponDiscount;
+            let total = sub - descVip - descCup;
+
+            showModal(`
+                <span class="modal-close" onclick="closeModal()">×</span>
+                <h3 style="color:var(--color-gold); margin-bottom:1.5rem; text-align:center;">RESUMEN DE RESERVA</h3>
+                <div style="background:var(--bg-input); padding:1rem; border-radius:4px; margin-bottom:1rem;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                        <span>${activeProduct.nombre} (x${custData.qty})</span>
+                        <span>$${sub.toFixed(2)}</span>
+                    </div>
+                    ${descVip > 0 ? `<div style="display:flex; justify-content:space-between; color:var(--color-gold); font-size:0.9rem;"><span>Descuento VIP (5%)</span><span>-$${descVip.toFixed(2)}</span></div>` : ''}
+                    ${descCup > 0 ? `<div style="display:flex; justify-content:space-between; color:var(--color-gold); font-size:0.9rem;"><span>Cupón Aplicado</span><span>-$${descCup.toFixed(2)}</span></div>` : ''}
+                    <div style="height:1px; background:var(--border-gold); margin:1rem 0;"></div>
+                    <div style="display:flex; justify-content:space-between; font-size:1.5rem; font-weight:600; color:var(--color-gold);">
+                        <span>TOTAL</span><span>$${total.toFixed(2)}</span>
+                    </div>
+                </div>
+                
+                <div style="display:flex; gap:10px; margin-bottom:1.5rem;">
+                    <input type="text" id="res-cup" placeholder="Código de cupón" style="margin:0;">
+                    <button class="btn-outline" style="padding:0 1rem; border-radius:2px;" onclick="applyCoupon()">APLICAR</button>
+                </div>
+                
+                <button class="btn" style="width:100%" onclick="confirmReservation(${total})">CONFIRMAR RESERVA</button>
+            `);
+        }
+
+        function applyCoupon() {
+            let code = document.getElementById('res-cup').value.toUpperCase();
+            if(CUPONES[code]) {
+                custData.couponDiscount = custData.subtotal * (CUPONES[code]/100);
+                showToast(`Cupón de ${CUPONES[code]}% aplicado`);
+                renderResModal();
+            } else showToast('Cupón inválido');
+        }
+
+        function confirmReservation(total) {
+            let pIdx = db.products.findIndex(x => x.id === activeProduct.id);
+            if(db.products[pIdx].stock < custData.qty) return showToast('Stock insuficiente');
+            db.products[pIdx].stock -= custData.qty;
+
+            let num = "OKN-" + new Date().toISOString().slice(0,10).replace(/-/g,'') + "-" + Math.floor(Math.random()*9000+1000);
+            let dDate = new Date(); dDate.setDate(dDate.getDate() + 5);
+
+            let order = {
+                id: num, userId: db.currentUser.id, productId: activeProduct.id,
+                productName: activeProduct.nombre, qty: custData.qty, total: total,
+                date: new Date().toISOString(), delivery: dDate.toISOString(), status: 'Pendiente'
+            };
+
+            db.orders.push(order);
+            let uIdx = db.users.findIndex(u => u.id === db.currentUser.id);
+            db.users[uIdx].purchases = (db.users[uIdx].purchases || 0) + 1;
+            db.currentUser.purchases = db.users[uIdx].purchases;
+            
+            saveDB();
+            
+            showModal(`
+                <span class="modal-close" onclick="closeModal()">×</span>
+                <div style="text-align:center;">
+                    <h2 style="color:var(--color-gold); margin-bottom:1rem;">¡Reserva Exitosa!</h2>
+                    <p>Tu número de pedido es <strong style="color:var(--color-gold)">${num}</strong></p>
+                    <p style="color:var(--text-sec); margin:1rem 0 2rem;">Podrás seguir el estado desde tu panel de cuenta.</p>
+                    <button class="btn" onclick="closeModal(); navigate('user-panel')">IR A MIS RESERVAS</button>
+                </div>
+            `);
+        }
+
+        // User Panel
+        function switchUserTab(t) {
+            document.querySelectorAll('#view-user-panel .panel-menu a').forEach(a=>a.classList.remove('active'));
+            document.getElementById('mu-'+t).classList.add('active');
+            
+            let u = db.currentUser;
+            let isVip = u.purchases > 2;
+            let h = `<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; border-bottom:1px solid var(--border-gold); padding-bottom:1rem;">
+                <h3 style="color:var(--color-gold); font-size:1.5rem;">Bienvenido/a, ${u.name}</h3>
+                ${isVip ? '<span class="badge vip">CLIENTE VIP</span>' : ''}
+            </div>`;
+
+            if(t === 'reservations') {
+                let myOrders = db.orders.filter(o => o.userId === u.id);
+                if(myOrders.length===0) h += '<p>No tienes reservas activas.</p>';
+                else {
+                    h += `<table><tr><th>N° Pedido</th><th>Producto</th><th>Entrega Est.</th><th>Estado</th><th>Acción</th></tr>`;
+                    myOrders.forEach(o => {
+                        let statCls = o.status.replace(/ /g, '-');
+                        h += `<tr>
+                            <td>${o.id}</td><td>${o.productName} (x${o.qty})</td>
+                            <td>${o.delivery.split('T')[0]}</td>
+                            <td class="status-${statCls}"><strong>${o.status}</strong></td>
+                            <td>${o.status==='Entregado' && !db.reviews.find(r=>r.orderId===o.id) ? `<button class="btn-outline" style="padding:0.3rem 0.5rem; font-size:0.8rem;" onclick="openReview('${o.id}',${o.productId})">CALIFICAR</button>` : '-'}</td>
+                        </tr>`;
+                    });
+                    h += `</table>`;
+                }
+            } else if(t === 'history') {
+                let myOrders = db.orders.filter(o => o.userId === u.id && o.status === 'Entregado');
+                if(myOrders.length===0) h += '<p>No hay compras finalizadas.</p>';
+                else {
+                    h += `<table><tr><th>Fecha</th><th>Producto</th><th>Total</th></tr>`;
+                    myOrders.forEach(o => h += `<tr><td>${o.date.split('T')[0]}</td><td>${o.productName}</td><td>$${o.total.toFixed(2)}</td></tr>`);
+                    h += `</table>`;
+                }
+            } else if(t === 'coupons') {
+                h += `<div class="coupon-grid">
+                    <div class="coupon-card">
+                        <h2 style="color:var(--color-gold)">BIENVENIDA15</h2><p style="font-size:0.9rem; margin-top:0.5rem">15% Dcto. Primer Pedido</p>
+                    </div>
+                    <div class="coupon-card">
+                        <h2 style="color:var(--color-gold)">OKANE10</h2><p style="font-size:0.9rem; margin-top:0.5rem">10% Dcto. Estándar</p>
+                    </div>
+                    ${isVip ? `<div class="coupon-card" style="background:rgba(201,168,76,0.1)">
+                        <h2 style="color:var(--color-gold)">FIEL20</h2><p style="font-size:0.9rem; margin-top:0.5rem">20% Dcto. Exclusivo VIP</p>
+                    </div>` : ''}
+                </div>`;
+            } else if(t === 'reviews') {
+                let revs = db.reviews.filter(r => r.userId === u.id);
+                if(revs.length===0) h += '<p>Aún no has escrito reseñas.</p>';
+                else {
+                    revs.forEach(r => {
+                        let p = db.products.find(x=>x.id===r.productId);
+                        h += `<div class="calc-box">
+                            <strong>${p?p.nombre:'Producto'}</strong><br>
+                            <span class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span>
+                            <p style="margin-top:0.5rem; color:var(--text-sec)">${r.comment}</p>
+                        </div>`;
+                    });
+                }
+            }
+            document.getElementById('user-panel-content').innerHTML = h;
+        }
+
+        let curRev = {};
+        function openReview(oId, pId) {
+            curRev = { orderId:oId, productId:pId, stars:5 };
+            showModal(`
+                <span class="modal-close" onclick="closeModal()">×</span>
+                <h3 style="color:var(--color-gold); margin-bottom:1rem;">Califica tu Joya</h3>
+                <div id="star-sel" style="font-size:2rem; letter-spacing:10px; margin-bottom:1rem; cursor:pointer;" class="stars">
+                    <span onclick="setS(1)">★</span><span onclick="setS(2)">★</span><span onclick="setS(3)">★</span><span onclick="setS(4)">★</span><span onclick="setS(5)">★</span>
+                </div>
+                <textarea id="rev-txt" rows="4" placeholder="Escribe tu opinión sobre el diseño y calidad..."></textarea>
+                <button class="btn" style="width:100%" onclick="saveReview()">ENVIAR RESEÑA</button>
+            `);
+            setS(5);
+        }
+        function setS(n) {
+            curRev.stars = n;
+            let s = document.getElementById('star-sel').children;
+            for(let i=0;i<5;i++) s[i].style.color = i<n ? 'var(--color-gold)' : '#333';
+        }
+        function saveReview() {
+            let txt = document.getElementById('rev-txt').value;
+            db.reviews.push({ orderId:curRev.orderId, productId:curRev.productId, userId:db.currentUser.id, userName:db.currentUser.name, stars:curRev.stars, comment:txt, date:new Date().toISOString() });
+            saveDB(); closeModal(); showToast('Reseña publicada'); switchUserTab('reservations');
+        }
+
+        // Admin Panel
+        function switchAdminTab(t) {
+            document.querySelectorAll('#view-admin-panel .panel-menu a').forEach(a=>a.classList.remove('active'));
+            document.getElementById('ma-'+t).classList.add('active');
+            let c = document.getElementById('admin-panel-content');
+            let h = '';
+
+            if(t === 'dashboard') {
+                let revs = db.orders.filter(o=>o.status!=='Entregado').length;
+                let inc = db.orders.reduce((acc,o)=>acc+o.total,0);
+                h = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="calc-box"><h4 style="color:var(--text-main)">Productos</h4><div style="font-size:2rem; color:var(--color-gold)">${db.products.length}</div></div>
+                    <div class="calc-box"><h4 style="color:var(--text-main)">Reservas Pendientes</h4><div style="font-size:2rem; color:var(--color-gold)">${revs}</div></div>
+                    <div class="calc-box"><h4 style="color:var(--text-main)">Clientes</h4><div style="font-size:2rem; color:var(--color-gold)">${db.users.filter(x=>x.role==='client').length}</div></div>
+                    <div class="calc-box"><h4 style="color:var(--text-main)">Ingresos Est.</h4><div style="font-size:2rem; color:var(--color-gold)">$${inc.toFixed(2)}</div></div>
+                </div>`;
+            } else if(t === 'products') {
+                h = `<button class="btn-outline" style="margin-bottom:1rem;" onclick="openProdForm()">+ NUEVO PRODUCTO</button>
+                <table><tr><th>Nombre</th><th>Cat.</th><th>Stock</th><th>Precio</th><th>Acción</th></tr>`;
+                db.products.forEach(p => {
+                    h += `<tr><td>${p.nombre}</td><td style="text-transform:capitalize">${p.categoria}</td><td>${p.stock}</td><td>$${p.precio}</td>
+                    <td><button style="background:none; border:none; color:red; cursor:pointer;" onclick="delProd(${p.id})">Eliminar</button></td></tr>`;
+                });
+                h += `</table>`;
+            } else if(t === 'orders') {
+                h = `<table><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Acción</th></tr>`;
+                db.orders.forEach(o => {
+                    let u = db.users.find(x=>x.id===o.userId);
+                    h += `<tr><td>${o.id}</td><td>${u?u.name:'-'}</td>
+                    <td><select onchange="updateO('${o.id}',this.value)" style="margin:0; padding:0.3rem;">
+                        <option value="Pendiente" ${o.status==='Pendiente'?'selected':''}>Pendiente</option>
+                        <option value="En fabricación" ${o.status==='En fabricación'?'selected':''}>En fabricación</option>
+                        <option value="Listo" ${o.status==='Listo'?'selected':''}>Listo</option>
+                        <option value="Entregado" ${o.status==='Entregado'?'selected':''}>Entregado</option>
+                    </select></td><td>-</td></tr>`;
+                });
+                h += `</table>`;
+            } else if(t === 'clients') {
+                h = `<table><tr><th>Nombre</th><th>Email</th><th>Reservas</th><th>VIP</th></tr>`;
+                db.users.filter(x=>x.role==='client').forEach(u => {
+                    h += `<tr><td>${u.name}</td><td>${u.email}</td><td>${u.purchases}</td><td>${u.purchases>2?'<span style="color:var(--color-gold)">Sí</span>':'No'}</td></tr>`;
+                });
+                h += `</table>`;
+            }
+            c.innerHTML = h;
+        }
+
+        function updateO(id, stat) {
+            let o = db.orders.find(x=>x.id===id);
+            if(o){ o.status = stat; saveDB(); showToast('Estado actualizado'); }
+        }
+        function delProd(id) {
+            if(confirm("¿Eliminar producto?")) { db.products = db.products.filter(x=>x.id!==id); saveDB(); switchAdminTab('products'); }
+        }
+        function openProdForm() {
+            showModal(`
+                <span class="modal-close" onclick="closeModal()">×</span>
+                <h3 style="color:var(--color-gold); margin-bottom:1rem;">Nuevo Producto</h3>
+                <input type="text" id="np-nom" placeholder="Nombre">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <select id="np-cat">
+                        <option value="anillos">Anillos</option><option value="cadenas">Cadenas</option>
+                        <option value="brazaletes">Brazaletes</option><option value="collares">Collares</option>
+                        <option value="aretes">Aretes</option><option value="relojes">Relojes</option>
+                    </select>
+                    <select id="np-mat"><option value="plata">Plata 950</option><option value="oro">Oro 18k</option></select>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem;">
+                    <input type="number" id="np-pre" placeholder="Precio ($)">
+                    <input type="number" id="np-peso" placeholder="Peso (g)">
+                    <input type="number" id="np-stk" placeholder="Stock">
+                </div>
+                <label class="checkbox-group" style="margin-bottom:1rem;"><input type="checkbox" id="np-cust"> Personalizable</label>
+                <textarea id="np-desc" rows="3" placeholder="Descripción"></textarea>
+                <button class="btn" style="width:100%" onclick="saveProd()">GUARDAR</button>
+            `);
+        }
+        function saveProd() {
+            let p = {
+                id: Date.now(), nombre: document.getElementById('np-nom').value,
+                categoria: document.getElementById('np-cat').value, material: document.getElementById('np-mat').value,
+                precio: parseFloat(document.getElementById('np-pre').value)||0, peso: parseFloat(document.getElementById('np-peso').value)||0,
+                stock: parseInt(document.getElementById('np-stk').value)||0, personalizable: document.getElementById('np-cust').checked,
+                descripcion: document.getElementById('np-desc').value
+            };
+            db.products.push(p); saveDB(); closeModal(); showToast('Producto guardado'); switchAdminTab('products');
+        }
+
+        // Modals
+        function showModal(html) {
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal').classList.add('active');
+        }
+        function closeModal(e) {
+            if(e && e.target !== document.getElementById('modal')) return;
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
